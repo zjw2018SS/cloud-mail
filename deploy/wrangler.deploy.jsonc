@@ -1,0 +1,40 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "cloud-mail",
+  "main": "../mail-worker/src/index.js",
+  "compatibility_date": "2025-06-04",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../mail-worker/dist",
+    "binding": "assets",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "db",
+      "database_name": "mail_11112003_xyz",
+      "database_id": "77022349-bde5-4dc8-9cfd-1fb14eb636f3"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "kv",
+      "id": "87ca9052be72449981a06de3bfcd9452"
+    }
+  ],
+  "ai": {
+    "binding": "ai"
+  },
+  "send_email": [
+    {
+      "name": "forward"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "0 * * * *"
+    ]
+  }
+}
